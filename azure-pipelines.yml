@@ -9,7 +9,7 @@ trigger:
       - QE-Claims-Testing/**
 
 pool:
-  vmImage: 'ubuntu-latest'
+  vmImage: 'ADO-LINUX-AGENT-EUS'
 
 variables:
   CI: true
