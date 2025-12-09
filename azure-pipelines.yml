@@ -1,4 +1,4 @@
-name: DigitalClaims-QAPipeline
+name: DigitalClaims-QEPipeline
 
 trigger:
   branches:
