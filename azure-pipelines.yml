@@ -9,7 +9,7 @@ trigger:
       - QE-Claims-Testing/**
 
 pool:
-  vmImage: 'ADO-LINUX-AGENT-EUS'
+  name: 'ADO-LINUX-AGENT-EUS'
 
 variables:
   CI: true
