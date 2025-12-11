@@ -28,36 +28,35 @@ stages:
             inputs:
               versionSpec: '18.x'
 
-          - script: |
-              cd QE-Claims-Testing
-              npm ci
+          - script: npm ci
             displayName: 'Install dependencies'
+            workingDirectory: '$(System.DefaultWorkingDirectory)'
 
-          - script: |
-              cd QE-Claims-Testing
-              npx playwright install --with-deps chromium
+          - script: npx playwright install --with-deps chromium
             displayName: 'Install Playwright browsers'
+            workingDirectory: '$(System.DefaultWorkingDirectory)'
 
-          - script: |
-              cd QE-Claims-Testing
-              mkdir -p playwright-report screenshots videos test-results reports
+          - script: mkdir -p playwright-report screenshots videos test-results reports
             displayName: 'Create artifact directories'
+            workingDirectory: '$(System.DefaultWorkingDirectory)'
 
-          - script: |
-              cd QE-Claims-Testing
-              npx playwright test --reporter=html,json,junit,list
+          - script: npx playwright test --reporter=html,json,junit,list
             displayName: 'Run Playwright tests'
+            workingDirectory: '$(System.DefaultWorkingDirectory)'
             continueOnError: true
 
           - script: |
-              cd QE-Claims-Testing
               echo "Listing generated artifacts:"
               ls -la playwright-report/ || echo "No playwright-report"
               ls -la screenshots/ || echo "No screenshots"
               ls -la videos/ || echo "No videos"
               ls -la test-results/ || echo "No test-results"
               ls -la reports/ || echo "No reports"
+              pwd
+              echo "Full directory listing:"
+              ls -la
             displayName: 'Verify generated artifacts'
+            workingDirectory: '$(System.DefaultWorkingDirectory)'
             condition: always()
 
           - task: PublishTestResults@2
@@ -65,7 +64,7 @@ stages:
             condition: succeededOrFailed()
             inputs:
               testResultsFormat: 'JUnit'
-              testResultsFiles: 'QE-Claims-Testing/reports/junit-results.xml'
+              testResultsFiles: 'reports/junit-results.xml'
               mergeTestResults: true
               failTaskOnFailedTests: false
               testRunTitle: 'Playwright Test Results'
@@ -74,7 +73,7 @@ stages:
             displayName: 'Publish HTML Report'
             condition: and(succeededOrFailed(), ne(variables['Agent.JobStatus'], 'Canceled'))
             inputs:
-              targetPath: 'QE-Claims-Testing/playwright-report'
+              targetPath: '$(System.DefaultWorkingDirectory)/playwright-report'
               artifact: 'playwright-html-report'
               publishLocation: 'pipeline'
             continueOnError: true
@@ -83,7 +82,7 @@ stages:
             displayName: 'Publish Screenshots'
             condition: and(succeededOrFailed(), ne(variables['Agent.JobStatus'], 'Canceled'))
             inputs:
-              targetPath: 'QE-Claims-Testing/screenshots'
+              targetPath: '$(System.DefaultWorkingDirectory)/screenshots'
               artifact: 'test-screenshots'
               publishLocation: 'pipeline'
             continueOnError: true
@@ -92,7 +91,7 @@ stages:
             displayName: 'Publish Videos'
             condition: and(succeededOrFailed(), ne(variables['Agent.JobStatus'], 'Canceled'))
             inputs:
-              targetPath: 'QE-Claims-Testing/videos'
+              targetPath: '$(System.DefaultWorkingDirectory)/videos'
               artifact: 'test-videos'
               publishLocation: 'pipeline'
             continueOnError: true
@@ -101,7 +100,7 @@ stages:
             displayName: 'Publish Test Results'
             condition: and(succeededOrFailed(), ne(variables['Agent.JobStatus'], 'Canceled'))
             inputs:
-              targetPath: 'QE-Claims-Testing/test-results'
+              targetPath: '$(System.DefaultWorkingDirectory)/test-results'
               artifact: 'test-results'
               publishLocation: 'pipeline'
             continueOnError: true
