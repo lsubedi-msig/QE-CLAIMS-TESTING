@@ -56,32 +56,36 @@ stages:
 
           - task: PublishPipelineArtifact@1
             displayName: 'Publish HTML Report'
-            condition: succeededOrFailed()
+            condition: and(succeededOrFailed(), ne(variables['Agent.JobStatus'], 'Canceled'))
             inputs:
               targetPath: 'QE-Claims-Testing/playwright-report'
               artifact: 'playwright-html-report'
               publishLocation: 'pipeline'
+            continueOnError: true
 
           - task: PublishPipelineArtifact@1
             displayName: 'Publish Screenshots'
-            condition: succeededOrFailed()
+            condition: and(succeededOrFailed(), ne(variables['Agent.JobStatus'], 'Canceled'))
             inputs:
               targetPath: 'QE-Claims-Testing/screenshots'
               artifact: 'test-screenshots'
               publishLocation: 'pipeline'
+            continueOnError: true
 
           - task: PublishPipelineArtifact@1
             displayName: 'Publish Videos'
-            condition: succeededOrFailed()
+            condition: and(succeededOrFailed(), ne(variables['Agent.JobStatus'], 'Canceled'))
             inputs:
               targetPath: 'QE-Claims-Testing/videos'
               artifact: 'test-videos'
               publishLocation: 'pipeline'
+            continueOnError: true
 
           - task: PublishPipelineArtifact@1
             displayName: 'Publish Test Results'
-            condition: succeededOrFailed()
+            condition: and(succeededOrFailed(), ne(variables['Agent.JobStatus'], 'Canceled'))
             inputs:
               targetPath: 'QE-Claims-Testing/test-results'
               artifact: 'test-results'
               publishLocation: 'pipeline'
+            continueOnError: true
