@@ -40,9 +40,25 @@ stages:
 
           - script: |
               cd QE-Claims-Testing
-              npx playwright test
+              mkdir -p playwright-report screenshots videos test-results reports
+            displayName: 'Create artifact directories'
+
+          - script: |
+              cd QE-Claims-Testing
+              npx playwright test --reporter=html,json,junit,list
             displayName: 'Run Playwright tests'
             continueOnError: true
+
+          - script: |
+              cd QE-Claims-Testing
+              echo "Listing generated artifacts:"
+              ls -la playwright-report/ || echo "No playwright-report"
+              ls -la screenshots/ || echo "No screenshots"
+              ls -la videos/ || echo "No videos"
+              ls -la test-results/ || echo "No test-results"
+              ls -la reports/ || echo "No reports"
+            displayName: 'Verify generated artifacts'
+            condition: always()
 
           - task: PublishTestResults@2
             displayName: 'Publish test results'
