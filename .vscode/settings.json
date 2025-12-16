@@ -1,0 +1,6 @@
+{
+  "files.exclude": {
+    "reports/emoji-timing-summary.txt": true,
+    "emoji-timing-reporter.js": true
+  }
+}

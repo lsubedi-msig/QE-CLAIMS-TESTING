@@ -1,7 +1,7 @@
 {
   "name": "playrwight-tutorial",
   "version": "1.0.0",
-  "description": "",
+  "description": "**POM = Organizing Your Test Code Like a Library**",
   "main": "index.js",
   "scripts": {
     "test": "npx playwright test",
@@ -26,5 +26,12 @@
   },
   "dependencies": {
     "xlsx": "^0.18.5"
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://MSIGNA@dev.azure.com/MSIGNA/MSIGIS%20Portfolio/_git/QE-Claims-Testing"
   }
 }

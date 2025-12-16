@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const LoginPage = require('../pages/login.page');
 const HomePage = require('../pages/home.page');
-const testData = require('../test-data/env.json');
+const testData = require('../test-data/policyData.json');
 
 test.describe('Login Tests - POM Example', () => {
   
@@ -12,15 +12,15 @@ test.describe('Login Tests - POM Example', () => {
     const homePage = new HomePage(page);
     
     // Navigate to login page
-    await loginPage.navigate(testData.env.devta.url);
+    await loginPage.navigate(testData.env.sit.url);
     await page.screenshot({ path: 'screenshots/01-login-page.png', fullPage: true });
-    
+
     // Fill username
-    await loginPage.fillUsername(testData.env.devta.validUser.username);
+    await loginPage.fillUsername(testData.env.sit.validUser.username);
     await page.screenshot({ path: 'screenshots/02-username-filled.png', fullPage: true });
-    
+
     // Fill password
-    await loginPage.fillPassword(testData.env.devta.validUser.password);
+    await loginPage.fillPassword(testData.env.sit.validUser.password);
     await page.screenshot({ path: 'screenshots/03-password-filled.png', fullPage: true });
     
     // Click login button

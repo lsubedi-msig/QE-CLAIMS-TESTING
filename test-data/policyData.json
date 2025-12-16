@@ -1,0 +1,29 @@
+
+{
+  "env": {
+    "sit": {
+      "url": "https://cc-situpgrade-msmmpre.msmmusa.epsilon3-andromeda.guidewire.net/ClaimCenter.do",
+      "validUser": {
+        "username": "kparsons",
+        "password": "gw"
+      }
+    }
+  },
+  "policyNumber": "BVR8405844",
+  "policyType": "Auto",
+  "lossDate": "01/01/2016",
+  "claimNumber": "AA201199",
+  "claimNumberList": "WA301490",
+  "basicInfo": {
+    "howReported": "E-Mail",
+    "reportedByName": "VERONICA AREVALO",
+    "relation": "Employee",
+    "date": "10/25/2025Y",
+    "workPhone": "817-585-6395",
+    "mobile": "6822401555",
+    "primaryPhone": "mobile",
+    "email": "lsubedi@msigusa.com"
+  }
+}
+
+
